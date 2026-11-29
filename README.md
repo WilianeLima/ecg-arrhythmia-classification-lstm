@@ -66,34 +66,30 @@ Caso execute localmente, recomenda-se Python 3.9+ e a instalação dos pacotes n
 
 ```bash
 pip install tensorflow numpy pandas scikit-learn matplotlib
+```
 
-3. Execução dos Experimentos
-Abra o notebook ecg_lstm_completo.ipynb no Google Colab (preferencialmente com aceleração por GPU ativa) ou em ambiente Jupyter Notebook.
+### 3. Execução dos Experimentos
+1. Abra o notebook `ecg_lstm_completo.ipynb` no **Google Colab** (preferencialmente com aceleração por GPU ativa) ou em ambiente **Jupyter Notebook**.
+2. Ajuste o caminho dos arquivos `mitbih_train.csv` e `mitbih_test.csv` na primeira célula de carregamento de dados, se necessário.
+3. Execute as células sequencialmente para realizar o pré-processamento, treinar os modelos (`v1`, `v2` e `v3` nos cenários binário e multiclasse) e gerar as métricas e gráficos na pasta `results/`.
 
-Ajuste o caminho dos arquivos mitbih_train.csv e mitbih_test.csv na primeira célula de carregamento de dados, se necessário.
+---
 
-Execute as células sequencialmente para realizar o pré-processamento, treinar os modelos (v1, v2 e v3 nos cenários binário e multiclasse) e gerar as métricas e gráficos na pasta results/.
+## Estrutura do Repositório
 
-Estrutura do Repositório
-ecg_lstm_completo.ipynb: Código-fonte completo com pré-processamento, definição da arquitetura LSTM, treinamento das versões (v1, v2 e v3), avaliação no conjunto de teste e geração dos gráficos.
+- `ecg_lstm_completo.ipynb`: Código-fonte completo com pré-processamento, definição da arquitetura LSTM, treinamento das versões (`v1`, `v2` e `v3`), avaliação no conjunto de teste e geração dos gráficos.
+- `results/`: Registros dos experimentos realizados, contendo:
+  - Tabelas de métricas por classe e métricas globais (`.csv`);
+  - Históricos de perda e acurácia por época (`.json`);
+  - Curvas de aprendizado e matrizes de confusão normalizadas (`.png`).
+- `README.md`: Documentação geral do projeto, configurações, resultados e guia de reprodução.
 
-results/: Registros dos experimentos realizados, contendo:
+---
 
-Tabelas de métricas por classe e métricas globais (.csv);
+## Tecnologias Utilizadas
 
-Históricos de perda e acurácia por época (.json);
-
-Curvas de aprendizado e matrizes de confusão normalizadas (.png).
-
-README.md: Documentação geral do projeto, configurações, resultados e guia de reprodução.
-
-Tecnologias Utilizadas
-Python 3
-
-TensorFlow / Keras
-
-Scikit-learn
-
-NumPy & Pandas
-
-Matplotlib
+- **Python 3**
+- **TensorFlow / Keras**
+- **Scikit-learn**
+- **NumPy & Pandas**
+- **Matplotlib**
